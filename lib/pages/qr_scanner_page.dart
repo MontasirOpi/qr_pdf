@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:flutter/services.dart'; // for clipboard
 
 class QrScannerPage extends StatefulWidget {
   @override
@@ -9,10 +10,17 @@ class QrScannerPage extends StatefulWidget {
 class _QrScannerPageState extends State<QrScannerPage> {
   String? barcode;
 
+  void _copyToClipboard(String text) {
+    Clipboard.setData(ClipboardData(text: text));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Copied to clipboard: $text')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("QR Scanner")),
+      appBar: AppBar(title: Center(child: const Text("QR Scanner"))),
       body: Column(
         children: [
           Expanded(
@@ -21,9 +29,11 @@ class _QrScannerPageState extends State<QrScannerPage> {
               onDetect: (capture) {
                 final List<Barcode> barcodes = capture.barcodes;
                 if (barcodes.isNotEmpty) {
+                  final code = barcodes.first.rawValue ?? "Unknown";
                   setState(() {
-                    barcode = barcodes.first.rawValue ?? "Unknown";
+                    barcode = code;
                   });
+                  _copyToClipboard(code);
                 }
               },
             ),
