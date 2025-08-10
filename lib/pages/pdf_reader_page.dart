@@ -4,6 +4,8 @@ import 'package:flutter_pdfview/flutter_pdfview.dart';
 import '../widgets/custom_button.dart';
 
 class PdfReaderPage extends StatefulWidget {
+  const PdfReaderPage({super.key});
+
   @override
   _PdfReaderPageState createState() => _PdfReaderPageState();
 }
@@ -26,7 +28,7 @@ class _PdfReaderPageState extends State<PdfReaderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("PDF Reader")),
+      appBar: AppBar(title: Center(child: const Text("PDF Reader"))),
       body: path == null
           ? Center(
               child: CustomButton(

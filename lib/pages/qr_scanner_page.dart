@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:qr_code_scanner/qr_code_scanner.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QrScannerPage extends StatefulWidget {
   @override
@@ -7,15 +7,7 @@ class QrScannerPage extends StatefulWidget {
 }
 
 class _QrScannerPageState extends State<QrScannerPage> {
-  final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-  QRViewController? controller;
-  String result = '';
-
-  @override
-  void dispose() {
-    controller?.dispose();
-    super.dispose();
-  }
+  String? barcode;
 
   @override
   Widget build(BuildContext context) {
@@ -25,22 +17,21 @@ class _QrScannerPageState extends State<QrScannerPage> {
         children: [
           Expanded(
             flex: 4,
-            child: QRView(
-              key: qrKey,
-              onQRViewCreated: (ctrl) {
-                controller = ctrl;
-                controller!.scannedDataStream.listen((scanData) {
+            child: MobileScanner(
+              onDetect: (capture) {
+                final List<Barcode> barcodes = capture.barcodes;
+                if (barcodes.isNotEmpty) {
                   setState(() {
-                    result = scanData.code ?? '';
+                    barcode = barcodes.first.rawValue ?? "Unknown";
                   });
-                });
+                }
               },
             ),
           ),
           Expanded(
             child: Center(
               child: Text(
-                result.isEmpty ? "Scan a code" : "Result: $result",
+                barcode == null ? "Scan a code" : "Result: $barcode",
                 style: const TextStyle(fontSize: 16),
               ),
             ),
